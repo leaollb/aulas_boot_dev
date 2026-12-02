@@ -1,0 +1,1 @@
+print((True and True) or (True and False))

@@ -1,0 +1,17 @@
+
+{
+    "python.defaultInterpreterPath": "/home/leaollb/projects/aulas_boot_dev/.venv/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.diagnosticMode": "workspace",
+    "editor.renderValidationDecorations": "on",
+    "editor.squiggles": "always",
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestArgs": [
+        "-s",
+        "-v",
+        "--color=yes",
+        "Test_chamber"
+    ]
+}

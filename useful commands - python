@@ -1,0 +1,137 @@
+'''
+multi-line comment
+'''
+
+#f-strings - combine strings and numbers/variable values(integers, floats, booleans...)
+num_bananas = 10
+bananas = f"You have {num_bananas} bananas"
+print(bananas)
+
+#empty variable
+my_none = None
+
+#check type
+type(variable)
+
+#functions
+def function(x):
+    result = variable + x
+    return result
+
+resulting = function(1)
+print(resulting)
+
+def subtract(a, b):
+    result = a - b
+    return result, a, b
+
+def cast_iceblast(wizard_level, start_mana):
+    damage = wizard_level * 2
+    new_mana = start_mana - 10
+    return damage, new_mana  # return two values
+
+
+damage, mana = cast_iceblast(5, 100)
+print(f"Damage: {damage}, Remaining Mana: {mana}")
+# Damage: 10, Remaining Mana: 90
+
+#Loops
+# for loop in range(start, end, step):
+for number in range(1, 51):
+
+    if counter == 7:
+        continue  # Skip this number, avoid work
+        break # To end the loop
+
+# while loop, use variable
+num = 0
+while num < 3:
+    num += 1
+    print(num)
+
+#return file's contents as a string
+with open(path_to_file) as f:
+    return f.read()
+
+# break a string into a list of words
+words = "Books are fun".split()
+print(len(words))
+# 3
+
+#lowercase
+"Text".lower()
+
+#sorts the list
+counts = [7, 10, 2]
+sorted_counts = sorted(counts, reverse=True)
+print(sorted_counts)
+# [10, 7, 2]
+
+#return the index specified for tuples, dicts, etc...
+def sort_on(word_tuple: tuple[str, int]) -> int:
+    return word_tuple[1]
+
+#Sorting by the value of tuple, index 1
+def sort_on(vehicle: tuple[str, int]) -> int:
+    return vehicle[1]
+
+vehicle_counts = [("car", 7), ("plane", 10), ("boat", 2)]
+sorted_vehicle_counts = sorted(vehicle_counts, reverse=True, key=sort_on)
+print(sorted_vehicle_counts)
+
+#returns True if the string is non-empty and all of its characters are alphabetic:
+"a".isalpha()
+# True
+
+"!".isalpha()
+# False
+
+
+#Errors
+try:
+    10 / 0
+except Exception:
+    print("can't divide by zero")
+
+try:
+    divide(10, 0)
+    print("division complete")
+except Exception as e:
+    print(e)
+
+print("done")
+
+Which prints:
+division by zero
+done
+
+def craft_sword(metal_bar):
+    if metal_bar == "bronze":
+        return "bronze sword"
+    if metal_bar == "iron":
+        return "iron sword"
+    if metal_bar == "steel":
+        return "steel sword"
+    raise Exception("invalid metal bar")
+
+try:
+    craft_sword("gold bar")
+except Exception as e:
+    print(e)
+
+def process_player_record(player_id):
+    try:
+        return get_player_record(player_id)
+    except IndexError:
+        return "index is too high"
+    except Exception as e:
+        return e
+
+#Type Hints
+def get_damage(weapon: dict, level: int) -> int:
+    return weapon["damage"] + (level * 2)
+
+character_name: str = "Sir Galahad"
+character_level: int = 7
+character_health: float = 72.5
+has_magic: bool = True

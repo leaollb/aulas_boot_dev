@@ -1,0 +1,260 @@
+
+[list]: mutable sequence of values      ["Iron Sword", "Healing Potion"]
+
+(tuple): immutable sequence of values       ("Iron Sword", "Healing Potion")
+
+{dict}: collection of key-value pairs       {"sword": "Iron Sword", "Potion": "Healing Potion"}
+
+{set}: unordered collection of unique values        {"Iron Sword", "Healing Potion"}
+
+
+
+
+
+
+#Lists
+inventory = ["Iron Breastplate", "Healing Potion", "Leather Scraps"]
+print(inventory[1]) #"Healing Potion"
+
+length = len(inventory)
+# 3 items in inventory
+len("supercalifragilisticexpialidocious")
+# 34 characters
+inventory[0] = "Leather Armor"
+
+#Append list
+cards = []
+cards.append("nvidia")
+cards.append("amd")
+# the cards list is now ['nvidia', 'amd']
+
+#Pop list
+vegetables = ["broccoli", "cabbage", "kale", "tomato"]
+last_vegetable = vegetables.pop()
+# vegetables = ['broccoli', 'cabbage', 'kale']
+# last_vegetable = 'tomato'
+vegetables.pop(1) #cabbage#
+
+#Counting items in list
+for i in range(0, len(sports)):
+    print(sports[i])
+
+#Iterate items in list
+trees = ["oak", "pine", "maple"]
+for tree in trees:
+    print(tree)
+# Prints:
+# oak
+# pine
+# maple
+
+negative_infinity = float("-inf")
+positive_infinity = float("inf")
+
+#Slice list  :
+scores = [50, 70, 30, 20, 90, 10, 50]
+# Display list
+print(scores[1:6:2])
+# Prints [70, 20]
+
+numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+numbers[:3]  # Gives [0, 1, 2]
+numbers[3:]  # Gives [3, 4, 5, 6, 7, 8, 9]
+
+numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+numbers[::2]  # Gives [0, 2, 4, 6, 8] Using only Step
+
+numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+numbers[-3:]  # Gives [7, 8, 9]
+
+#Concatenate list
+total = [1, 2, 3] + [4, 5, 6]
+print(total)
+# Prints: [1, 2, 3, 4, 5, 6]
+
+# Does it contain in list
+fruits = ["apple", "orange", "banana"]
+print("banana" in fruits)
+# Prints: True
+
+#list deletion
+# delete the second item up to (but not including) the fourth item
+nums = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+del nums[1:3]
+print(nums)
+# Output: [1, 4, 5, 6, 7, 8, 9]
+
+# delete all elements
+nums = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+del nums[:]
+print(nums)
+# Output: []
+
+#appending a tuple to a list
+summary: list[tuple[str, int]] = []
+
+for quest_name in completed_quests:
+    summary.append((quest_name, quest_xp))
+
+
+
+# Tuples, lists with fixed size
+my_tuples = [
+    ("this is the first tuple in the list", 45, True),
+    ("this is the second tuple in the list", 21, False),
+    ("third tuple",)
+]
+print(my_tuples[0][0])  # this is the first tuple in the list
+print(my_tuples[0][1])  # 45
+print(my_tuples[2][0])  # third tuple
+print(my_tuples[1][2])  # False
+
+#Tuple unpacking
+dog = ("Fido", 4)
+dog_name, dog_age = dog
+print(dog_name)
+# Fido
+print(dog_age)
+# 4
+
+#reverse order index
+def reverse_list(items):
+    reversed_list = []
+    for item in range(len(items), 0, -1):
+        reversed_list.append(items)
+    return reversed_list
+
+#reverse order items in list
+def reverse_list(items):
+    reversed_list = []
+    item_to_add = ()
+    for item in range(len(items), 0, -1):
+        item_to_add = items.pop()
+        reversed_list.append(item_to_add)
+    return reversed_list
+
+#split
+message = "hello there sam"
+words = message.split()
+print(words)
+# Prints: ['hello', 'there', 'sam']
+
+#join
+list_of_words = ["hello", "there", "sam"]
+sentence = " ".join(list_of_words)
+print(sentence)
+# Prints: hello there sam
+
+
+
+#Dictionaries -  used to store data values in key -> value pairs
+# use curly braces
+# add key-value pairs
+car = {
+    "brand": "Toyota",
+    "model": "Camry",
+    "year": 2019,
+}
+
+#Acessing Dictionary values
+car = {
+    "make": "Toyota",
+    "model": "Camry"
+}
+print(car["make"])
+# Prints: Toyota
+
+#Setting Dictionary values
+full_names = ["jack bronson", "jill mcarty", "john denver"]
+
+names_dict = {}
+for full_name in full_names:
+    # .split() returns a list of strings
+    # where each string is a single word from the original
+    name_parts = full_name.split()
+
+    # here we update the dictionary
+    names_dict[name_parts[0]] = name_parts[1]
+
+print(names_dict)
+# Prints: {'jack': 'bronson', 'jill': 'mcarty', 'john': 'denver'}
+
+#Deleting Dictionary values
+names_dict = {"jack": "bronson", "jill": "mcarty", "joe": "denver"}
+
+del names_dict["joe"]
+
+print(names_dict)
+# Prints: {'jack': 'bronson', 'jill': 'mcarty'}
+
+#Iterating over a dictionary
+fruit_sizes = {"apple": "small", "banana": "large", "grape": "tiny"}
+
+for name in fruit_sizes:
+    size = fruit_sizes[name]
+    print(f"name: {name}, size: {size}")
+
+#Nesting Dictionaries
+{
+    "character_name": "Kaladin",
+    "quests": {
+        "bridge_run": {
+            "status": "In Progress",
+        },
+        "talk_to_syl": {
+            "status": "Completed",
+        },
+    },
+}
+
+#Merging Dictionaries
+def merge(dict1, dict2):
+    merged = {}
+    for key in dict1:
+        merged[key] = dict1[key]
+    for key in dict2:
+        merged[key] = dict2[key]
+    return merged
+
+#Adding to a dictionary, and doing word count
+book_text = "Testing Something"
+lowercase = book_text.lower()
+word_dict = {}
+for l in lowercase:
+    if l not in word_dict:
+        word_dict[l] = 1
+    else:
+        word_dict[l] += 1    
+return word_dict
+
+
+#Sets
+fruits = {"apple", "banana", "grape"}
+print(type(fruits))
+# Prints: <class 'set'>
+
+print(fruits)
+# Prints: {'banana', 'grape', 'apple'}
+
+fruits = {"apple", "banana", "grape"}
+fruits.add("pear")
+print(fruits)
+# Prints: {'pear', 'banana', 'grape', 'apple'}
+
+fruits = set()
+fruits.add("pear")
+print(fruits)
+# Prints: {'pear'}
+
+fruits = {"apple", "banana", "grape"}
+for fruit in fruits:
+    print(fruit)
+    # Prints:
+    # banana
+    # grape
+    # apple
+
+fruits = ["apple", "banana", "apple"] #list
+unique_fruits = set(fruits)
+fruits = list(unique_fruits) #convert to list
+

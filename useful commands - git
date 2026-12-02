@@ -1,0 +1,137 @@
+#set user and email
+git config get user.name
+git config get user.email
+git config set --global user.name "github_username_here"
+git config set --global user.email "email@example.com"
+
+#git create a new repository, first make the project folder on a good place
+git init
+
+#change global git config to use main as default branch
+git config set --global init.defaultBranch main
+git branch -m oldname newname
+
+#stage and commit git changes
+git add <name>
+git add .
+git status #see what changed before commit
+git commit -m "<message>"
+git commit --amend -m "new_message" #if you messed up the message
+git rm --cached <file> #if you commited a wrong file
+git merge <2nd branch> #switch to main first
+git branch -d <2nd branch> #delete when it's no longer necessary
+git rebase main
+
+git --no-pager log -n 10
+
+git push origin main
+git pull origin main
+
+#change git branch
+git branch  #see which branch you are in
+git branch my_new_branch   #create branch
+git switch -c my_new_branch   #create and switch
+
+#add key/value pairs in git config, add --global to set gobally, else is local
+git config set webflyx.ceo "ThePrimeagen"
+git config list --local  # to view other configs
+cat .git/config
+git config get webflyx.ceo
+git config unset webflyx.ceo
+git config unset --all webflyx.ceo
+git config remove-section webflyx
+
+#remote
+Use cd, mkdir, and git init to create the new empty repo.
+git remote add <name> <uri> #name of the remote, uri is the relative path of the original  #(../webflyx) 
+git remote add origin https://github.com/your-username/webflyx.git
+git fetch
+git log <remote_name>/<branch_original>
+git fetch <remote_name>
+git merge <remote>/<branch>
+
+# git rest changes
+git reset --soft <COMMITHASH>
+git reset --hard <COMMITHASH>
+
+#text editor on Ubuntu
+Vim: Press I to enter Insert Mode, then type. To save, press Esc, type :wq, and hit Enter.
+
+#Find git at project folder
+find ~ -type d -name ".git" 2>/dev/null
+
+#see git commit hash
+cat main
+cat .git/refs/heads/main
+
+# git logs
+git log --decorate=full
+git log --oneline
+git log --oneline --graph --all
+git log --oneline --graph --parents     #see commit log history, branches and where it merges
+q #if it doesn't let you type
+
+# git see, switch, switch and add branches
+git branch
+git switch <name>
+git switch -c <name>
+git switch -c <name> <commithash> #creates a branch after a specific commit
+
+
+#gitignore, ignore files on git push request
+touch .gitignore  # write the files and /paths
+git rm --cached <file>  # if accidentally staged or pushed the ignored file
+
+
+#if you want to rebase on github on pull
+git config set --global pull.rebase true
+
+
+ _____________System_________________
+ |                                   |
+ | ____________Global______________  |
+ | |     (overrides system)        | |
+ | | ____________Local___________  | |
+ | | |    (overrides global)     | | |
+ | | | _________Worktree_______  | | |
+ | | | |    (overrides local)  | | | |
+ | | | |_______________________| | | |
+ | | |                           | | |
+ | | |___________________________| | |
+ | |                               | |
+ | |_______________________________| |
+ |                                   |
+ |___________________________________|
+
+
+#Solo workflow
+
+1 - Make changes to files
+
+2 - git add . (or git add <files> if I only want to add specific files)
+
+3 - git commit -m "a message describing the changes"
+
+4 - git push origin main
+
+#Team workflow
+
+1 - Update my local main branch with git pull origin main
+
+2 - Checkout a new branch for the changes I want to make with git switch -c <branchname>
+
+3 - Make changes to files
+
+4 - git add .
+
+5 - git commit -m "a message describing the changes"
+
+6 - git push origin <branchname> (I push to the new branch name, not main)
+
+7 - Open a pull request on GitHub to merge my changes into main
+
+8 - Ask a team member to review my pull request
+
+9 - Once approved, click the "Merge" button on GitHub to merge my changes into main
+
+10 - Delete my feature branch, and repeat with a new branch for the next set of changes

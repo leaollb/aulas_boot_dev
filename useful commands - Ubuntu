@@ -1,0 +1,89 @@
+#enter ubuntu in visual code
+wsl
+
+#pass
+Lubuntu9...
+
+sudo apt update
+
+
+#manual
+man man
+
+#do with superuser/permission
+sudo
+
+#add $PATH
+export PATH="$PATH:/some/new/directory"
+
+
+cd <tab>
+cd ~   (go home)
+ls
+ls -a #hidden files
+lsd --tree
+
+#execute file , ./ means current directory, compiled files need no interpreter
+./program.sh
+
+#shebang , using an interpreter to run a file
+#!/usr/bin/python3
+#!/usr/bin/env python3
+
+#shell config
+nano ~/.bashrc
+
+#append path, where you can run files without going manually to folder
+export PATH="$PATH:~/path"
+
+#source or reload
+. ~/.bashrc
+
+#add file
+touch <file>
+mkdir <directory>
+
+#move, rename file
+mv <example.txt> dest/<example.txt>
+mv <example.txt> ..
+mv * ..
+mv * ../../..
+mv <example.txt> ../<sibling directory>/<example.txt>
+
+#find
+find some_directory -name hello.txt
+find some_directory -name "*.txt"
+
+#alias, shortcuts
+alias example="command_example"
+unalias example
+
+#download
+curl -L <link> -o <file.zip>
+unzip <file.zip>
+rm <file.zip>
+
+sudo apt install neovim
+nvim --version
+
+which nvim #where is package installed
+
+#permissions
+drwxrw-r--
+| |  |  |
+| |  |  everyone can read
+| |  group can read and write
+|  owner can rad, write and execute
+directory or file (-)
+
+#changing permissions
+chmod -R u=rwx,g=,o= DIRECTORY  #-R flag changes everything inside
+u = user  g = group  o = others
+
+chmod +x genids.sh
+
+#changing the ownder
+sudo chown -R root contacts
+
+#read permissions
+ls -l
